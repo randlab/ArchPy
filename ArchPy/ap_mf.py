@@ -1479,7 +1479,7 @@ class archpy2modflow:
                 list_cellids = []
                 for pi in list_p_coords:
                     p1 = Point(pi)
-                    res = ix.intersect(p1, handle_z=True)
+                    res = ix.intersect(p1, handle_z=True, geo_dataframe=False)
                     cid = (res.data.layer[0], res.data.row[0], res.data.col[0])
                     if -1 in cid:
                         print(f"Warning: particle at location {pi} not in the grid")
@@ -1617,7 +1617,7 @@ class archpy2modflow:
                 for pi in list_p_coords:
                     p1 = Point(pi)
                     # result = ix.intersect(p1)
-                    res = ix.intersect(p1, handle_z=True)
+                    res = ix.intersect(p1, handle_z=True, geo_dataframe=False)
                     cid = (res.data.layer[0], res.data.row[0], res.data.col[0])
                     if -1 in cid:
                         print(f"Warning: particle at location {pi} not in the grid")

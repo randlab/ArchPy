@@ -1415,7 +1415,7 @@ class archpy2modflow:
         gwf = self.get_gwf()
         workspace = self.model_dir
         model_name = gwf.name
-        mpnamf = f"{model_name}_mp_forward"
+        mpnamf = f"{model_name}_mp_{trackdir}"
         
         if locs is not None:
             nodes = get_nodes(locs, gwf.modelgrid.ncol, gwf.modelgrid.nrow)
@@ -1461,7 +1461,7 @@ class archpy2modflow:
                 trackingdirection=trackdir,
                 # weaksinkoption="pass_through",
                 # weaksourceoption="pass_through",
-                referencetime=0.0,
+                # referencetime=0.0,
                 # stoptimeoption="extend",
                 particlegroups=pg,
                 **kwargs,
@@ -1530,7 +1530,7 @@ class archpy2modflow:
                     trackingdirection=trackdir,
                     # weaksinkoption=weaksinkoption,
                     # weaksourceoption=weaksourceoption,
-                    referencetime=0.0,
+                    # referencetime=0.0,
                     # stoptimeoption="extend",
                     particlegroups=l,
                     **kwargs,
